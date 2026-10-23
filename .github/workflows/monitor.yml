@@ -2,18 +2,18 @@ name: Sportevent Monitor
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 * * * *"
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
   group: sportevent-monitor
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

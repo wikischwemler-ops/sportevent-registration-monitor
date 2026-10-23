@@ -30,7 +30,8 @@ Events werden in `events.json` gepflegt. Beispiel:
 
 Die dauerhaften Laufdaten werden über Pages zwischen den GitHub-Actions-Läufen weitergereicht. PostgreSQL und ein `DATABASE_URL`-Secret sind für den Actions-Worker nicht erforderlich. Der Snapshot liegt nur im Pages-Deployment, nicht als Statusdatei im Git-Branch.
 
-GitHub Actions bleibt der Hintergrund-Taktgeber. Der geplante Workflow läuft ungefähr alle 30 Minuten, ist aber keine Echtzeitgarantie.
+GitHub Actions bleibt der Hintergrund-Taktgeber. Der geplante Workflow startet zu jeder vollen Stunde, ist aber keine Echtzeitgarantie. Der Monitoring-Job wird nach fünf Minuten automatisch abgebrochen, wenn er bis dahin nicht abgeschlossen ist.
+Läufe des Monitoring-Workflows verwenden eine gemeinsame Concurrency-Gruppe: Ein neuer geplanter oder manuell gestarteter Lauf bricht einen noch laufenden oder wartenden älteren Lauf ab, statt hinter ihm zu warten. Bei einem Abbruch während der Prüfung kann der aktuelle Lauf unvollständig sein; der nächste Lauf setzt die Prüfung fort.
 
 ## Dashboard im Browser
 Der Monitoring-Workflow veröffentlicht nach jedem Lauf `dashboard/index.html` und `status.json` gemeinsam über GitHub Pages. Aktiviere unter **Settings > Pages** als Quelle **GitHub Actions**. Die Veröffentlichungs-URL und der letzte Lauf stehen anschließend im Workflow-Run. Da Pages-Statusdaten öffentlich abrufbar sein können, keine privaten Informationen in `events.json` eintragen.
