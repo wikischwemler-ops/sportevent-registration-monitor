@@ -19,4 +19,4 @@ Enter the events in `events.json`, choose **GitHub Actions** as the source under
 
 Locally: `docker compose up --build`, then `http://localhost:8000/`.
 
-Event format, process and Telegram: [manual (German)](docs/handbuch.md).
+Event format, process and Telegram: [manual](docs/manual.md).
